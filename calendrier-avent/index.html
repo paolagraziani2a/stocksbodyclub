@@ -1,0 +1,288 @@
+<title>Calendrier de l'Avent Body Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, chaleureux et soigné, pour un studio boutique
+   IDEA un calendrier de l'Avent mural : 24 portes à ouvrir, une roue de tombola de Noël
+   PICTURE la roue des cadeaux, grande, à côté de la grille des 24 portes
+   COLOUR fond rose poudré, encre prune, cerise dominante, sapin en soutien, or en accent
+   TYPE Unbounded + Manrope
+   LAYOUT laptop : portes à gauche, scène du tirage à droite ; téléphone : titre, scène du jour, portes, réglages */
+:root{color-scheme:light dark;--bg:light-dark(#f7e7e4,#1c0f12);--card:light-dark(#fff8f6,#2a171b);--ink:light-dark(#2b1317,#f8e9e6);--soft:light-dark(#7d5a5f,#c9a9ad);--line:light-dark(#e7c9c5,#4a2a31);--cherry:light-dark(#b21f3a,#e0566d);--pine:light-dark(#17473a,#5fae92);--gold:light-dark(#c08a26,#e3b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#b21f3a;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 14px,#b21f3a 14px 28px);opacity:.9}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(28px,4.4vw,48px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0;max-width:16ch}
+header p{margin:0;max-width:40ch;color:#ffe3e6}
+.count{font:500 15px Manrope;background:#fff;color:#b21f3a;border-radius:999px;padding:6px 14px;white-space:nowrap;font-weight:700}
+main{padding-block:28px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+h2{font:700 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.door{position:relative;aspect-ratio:3/4;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .15s}
+.door .n{font:700 clamp(20px,2.6vw,30px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.door small{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.door.locked{cursor:default;color:var(--soft);background:repeating-linear-gradient(135deg,var(--card) 0 8px,color-mix(in srgb,var(--line) 45%,var(--card)) 8px 9px)}
+.door.ready{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.door.ready::after{content:"";position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#ffd277;box-shadow:0 0 0 4px rgba(255,210,119,.35)}
+.door.done{background:var(--pine);border-color:var(--pine);color:#fff}
+.door.done small{color:#dff1ea}
+.door[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.door:not(.locked):hover{transform:translateY(-2px)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;position:sticky;top:16px}
+.day{font:700 clamp(22px,2.6vw,30px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 4px;text-transform:capitalize}
+.sub{color:var(--soft);margin:0 0 16px}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.name{flex:1 1 200px;font:700 clamp(20px,2.4vw,26px)/1.2 Unbounded,sans-serif;padding:12px 16px;border-radius:12px;background:var(--bg);border:1.5px dashed var(--line);min-height:56px;display:flex;align-items:center;overflow-wrap:anywhere}
+.name.win{border-style:solid;border-color:var(--cherry);color:var(--cherry)}
+.wheelbox{position:relative;width:min(100%,400px);aspect-ratio:1;margin:0 auto 16px}
+.wheel{position:absolute;inset:0;transition:transform 5.2s cubic-bezier(.12,.72,.1,1)}
+.wheel svg{width:100%;height:100%;display:block}
+.pin{position:absolute;left:50%;top:-8px;width:34px;height:44px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.wheelbox.off .wheel{opacity:.45}
+button.b{font:700 16px Manrope,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--cherry);color:#fff}
+button.b.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.b.g{background:var(--pine)}
+button.b:disabled{opacity:.45;cursor:default}
+button.b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.result{text-align:center;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1.5px solid var(--gold);margin-bottom:14px}
+.result b{display:block;font:700 22px/1.2 Unbounded,sans-serif;color:var(--cherry);margin-top:4px}
+.msg{color:var(--soft);font-size:14px;text-align:center;margin:10px 0 0}
+section.set{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px}
+textarea{width:100%;min-height:220px;font:16px/1.5 Manrope,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.stock{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 14px;align-items:center}
+.stock input{width:72px;font:16px Manrope;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.stock .left{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.chk{display:flex;gap:10px;align-items:center;margin:16px 0}
+.chk input{width:20px;height:20px;accent-color:var(--cherry)}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.status{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}section.set{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.stage,.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){.wheel{transition-duration:.01s}}
+</style>
+
+<header class="gut"><div class="wrap">
+  <div>
+    <h1>Calendrier de l'Avent The Body Club</h1>
+    <p>Chaque jour jusqu'à Noël, une cliente est tirée au sort et fait tourner la roue des cadeaux.</p>
+  </div>
+  <span class="count" id="count">0 / 24 portes ouvertes</span>
+</div></header>
+
+<main class="gut"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h2>Les 24 portes</h2>
+      <div class="doors" id="doors"></div>
+      <div class="legend">
+        <span><i style="background:var(--cherry)"></i>À ouvrir</span>
+        <span><i style="background:var(--pine)"></i>Déjà gagnée</span>
+        <span><i style="background:var(--line)"></i>Pas encore</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <p class="day" id="dayT"></p>
+      <p class="sub" id="dayS"></p>
+      <div id="resultBox"></div>
+      <div class="who">
+        <div class="name" id="name">?</div>
+      </div>
+      <div class="wheelbox" id="wb">
+        <svg class="pin" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44 2 14a15 15 0 1 1 30 0Z" fill="#d6a03c"/><circle cx="17" cy="14" r="6" fill="#fff"/></svg>
+        <div class="wheel" id="wheel"></div>
+      </div>
+      <div class="actions" id="actions"></div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+
+  <section class="set" id="settings">
+    <div class="panel">
+      <h2>Les clientes</h2>
+      <label for="clients" class="hint" style="display:block;margin:0 0 8px">Une cliente par ligne. La liste reste visible seulement par vous.</label>
+      <textarea id="clients" placeholder="Camille Martin&#10;Léa Dubois&#10;..."></textarea>
+      <label class="chk"><input type="checkbox" id="norep" checked> Une cliente ne peut gagner qu'une seule fois</label>
+      <p class="hint" id="cliInfo"></p>
+    </div>
+    <div class="panel">
+      <h2>Les cadeaux en jeu</h2>
+      <p class="hint" style="margin:0 0 14px">Quantité de chaque cadeau pour tout le mois. La roue ne s'arrête que sur un cadeau encore disponible.</p>
+      <div class="stock" id="stock"></div>
+      <div class="actions" style="justify-content:flex-start;margin-top:18px">
+        <button class="b g" id="save">Enregistrer</button>
+      </div>
+      <p class="status" id="status"></p>
+    </div>
+  </section>
+</div></main>
+
+<script>
+{
+const PRIZES=[
+ {id:"pilates",short:"Cours Pilates",full:"1 cours de Pilates",fill:"#b21f3a",txt:"#fff"},
+ {id:"lagree",short:"Cours Lagree",full:"1 cours de Lagree",fill:"#f3c9c6",txt:"#2b1317"},
+ {id:"yoga",short:"Cours yoga",full:"1 cours de yoga",fill:"#17473a",txt:"#fff"},
+ {id:"carte5",short:"Carte 5 cours",full:"1 carte de 5 cours",fill:"#e2b04f",txt:"#2b1317"},
+ {id:"matcha",short:"Matcha",full:"1 matcha au choix",fill:"#b21f3a",txt:"#fff"},
+ {id:"chaussettes",short:"Chaussettes",full:"1 paire de chaussettes antidérapantes",fill:"#f3c9c6",txt:"#2b1317"},
+ {id:"tenue",short:"Tenue de sport",full:"1 tenue de sport",fill:"#17473a",txt:"#fff"},
+ {id:"sac",short:"Sac Body Club",full:"1 sac The Body Club",fill:"#e2b04f",txt:"#2b1317"}];
+const DEF_STOCK={pilates:4,lagree:4,yoga:4,carte5:2,matcha:4,chaussettes:3,tenue:1,sac:2};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pz=id=>PRIZES.find(p=>p.id===id);
+const now=new Date(),YEAR=now.getMonth()===0?now.getFullYear()-1:now.getFullYear();
+const TODAY=now.getMonth()===11&&now.getFullYear()===YEAR?now.getDate():(now.getMonth()===0?31:0);
+const key=d=>"d"+String(d).padStart(2,"0");
+const label=d=>new Date(YEAR,11,d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const first=n=>String(n).trim().split(/\s+/)[0];
+
+let st={clients:[],stock:{...DEF_STOCK},noRepeat:true,draws:{}};
+let db=null,canEdit=true,sel=Math.min(Math.max(TODAY,1),24),rot=0,busy=false;
+
+/* local fallback, used when the shared store is not available */
+const LS="tbc-avent";
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||"null");if(o)st={...st,...o}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+
+const used=id=>Object.values(st.draws).filter(d=>d.prize===id).length;
+const left=id=>Math.max(0,(st.stock[id]??0)-used(id));
+const winners=()=>new Set(Object.values(st.draws).map(d=>d.client));
+const eligible=()=>{const w=winners();return st.clients.filter(c=>!st.noRepeat||!w.has(c))};
+
+async function writeDraw(d,val){
+  if(val)st.draws[key(d)]=val;else delete st.draws[key(d)];
+  if(db){const r=db.doc("draws/"+key(d));try{val?await r.set(val):await r.delete()}catch(e){fail(e)}}else saveLocal();
+}
+function fail(e){$("msg").textContent=e&&e.code==="invalid_argument"?"Vous n'avez pas le droit de modifier ce calendrier.":"Enregistrement impossible pour le moment, réessayez.";}
+
+/* doors in a fixed, scrambled order like a printed calendar */
+const ORDER=(()=>{const a=[...Array(24)].map((_,i)=>i+1);let s=1225;for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a})();
+
+function renderDoors(){
+  $("doors").innerHTML=ORDER.map(d=>{
+    const dr=st.draws[key(d)],done=dr&&dr.prize,open=d<=TODAY;
+    const cls=done?"done":open?"ready":"locked";
+    const txt=done?esc(first(dr.client))+"<br>"+esc(pz(dr.prize)?.short||""):open?(dr?esc(first(dr.client)):"Ouvrir"):"";
+    return `<button class="door ${cls}" data-d="${d}" aria-pressed="${d===sel}" ${open?"":"disabled"} aria-label="${d} décembre"><span class="n">${d}</span><small>${txt}</small></button>`}).join("");
+  const n=Object.values(st.draws).filter(d=>d.prize).length;
+  $("count").textContent=n+" / 24 portes ouvertes";
+}
+$("doors").addEventListener("click",e=>{const b=e.target.closest(".door");if(!b||b.disabled||busy)return;sel=+b.dataset.d;renderAll()});
+
+function wheelSVG(){
+  const n=PRIZES.length,R=200,C=200,seg=360/n;
+  const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[C+r*Math.cos(t),C+r*Math.sin(t)]};
+  let s=`<svg viewBox="0 0 400 400" role="img" aria-label="Roue des cadeaux"><circle cx="200" cy="200" r="199" fill="#2b1317"/>`;
+  PRIZES.forEach((p,i)=>{const a0=i*seg,a1=a0+seg,[x0,y0]=pt(a0,188),[x1,y1]=pt(a1,188),out=left(p.id)===0;
+    s+=`<path d="M200 200L${x0} ${y0}A188 188 0 0 1 ${x1} ${y1}Z" fill="${p.fill}" opacity="${out?.3:1}" stroke="#2b1317" stroke-width="2"/>`;
+    const mid=a0+seg/2;s+=`<text transform="rotate(${mid} 200 200)" x="200" y="46" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="15" fill="${p.txt}" ${out?'text-decoration="line-through"':""}>${esc(p.short)}</text>`;
+    const[dx,dy]=pt(a0,194);s+=`<circle cx="${dx}" cy="${dy}" r="4" fill="#ffd277"/>`});
+  s+=`<circle cx="200" cy="200" r="46" fill="#fff8f6" stroke="#2b1317" stroke-width="3"/><text x="200" y="196" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="#b21f3a">THE BODY</text><text x="200" y="214" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="#b21f3a">CLUB</text></svg>`;
+  $("wheel").innerHTML=s;
+}
+
+function renderStage(){
+  const dr=st.draws[key(sel)];
+  $("dayT").textContent=label(sel);
+  $("resultBox").innerHTML="";$("msg").textContent="";
+  const A=$("actions");A.innerHTML="";
+  const nm=$("name");nm.classList.toggle("win",!!dr);nm.textContent=dr?dr.client:"?";
+  $("wb").classList.toggle("off",!dr);
+  if(TODAY===0){$("dayS").textContent="Le calendrier ouvre le 1er décembre.";return}
+  if(dr&&dr.prize){
+    $("dayS").textContent="Porte ouverte.";
+    const r=document.createElement("div");r.className="result";r.innerHTML="Bravo "+esc(dr.client)+", elle gagne<b>"+esc(pz(dr.prize)?.full||dr.prize)+"</b>";$("resultBox").append(r);
+    if(canEdit){const u=btn("Annuler ce tirage","b alt",async()=>{if(u.dataset.c){await writeDraw(sel,null);renderAll()}else{u.dataset.c=1;u.textContent="Confirmer l'annulation"}});A.append(u)}
+    return}
+  if(!canEdit){$("dayS").textContent=dr?"Tirage en cours…":"Tirage à venir.";return}
+  if(!dr){
+    const el=eligible();
+    $("dayS").textContent=el.length?`Étape 1 : tirer au sort parmi ${el.length} cliente${el.length>1?"s":""}.`:"Ajoutez vos clientes plus bas pour commencer.";
+    A.append(btn("Tirer au sort une cliente","b",drawName,!el.length));
+  }else{
+    const tot=PRIZES.reduce((s,p)=>s+left(p.id),0);
+    $("dayS").textContent="Étape 2 : "+first(dr.client)+" fait tourner la roue.";
+    A.append(btn("Faire tourner la roue","b",spin,!tot));
+    A.append(btn("Retirer une autre cliente","b alt",async()=>{await writeDraw(sel,null);renderAll()}));
+    if(!tot)$("msg").textContent="Tous les cadeaux sont épuisés : augmentez les quantités plus bas.";
+  }
+}
+function btn(t,c,f,dis){const b=document.createElement("button");b.className=c;b.textContent=t;b.disabled=!!dis;b.onclick=f;return b}
+
+async function drawName(){
+  const el=eligible();if(!el.length||busy)return;busy=true;
+  const nm=$("name"),win=el[Math.floor(Math.random()*el.length)];
+  $("actions").querySelectorAll("button").forEach(b=>b.disabled=true);
+  const pool=st.clients.length?st.clients:el;let t=0,delay=50;
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  while(!reduce&&t<2200){nm.textContent=pool[Math.floor(Math.random()*pool.length)];await new Promise(r=>setTimeout(r,delay));t+=delay;delay*=1.09}
+  await writeDraw(sel,{day:sel,client:win,prize:null,at:new Date().toISOString()});
+  busy=false;renderAll();
+}
+
+async function spin(){
+  const dr=st.draws[key(sel)];if(!dr||busy)return;
+  const bag=PRIZES.flatMap(p=>Array(left(p.id)).fill(p.id));if(!bag.length)return;
+  busy=true;$("actions").querySelectorAll("button").forEach(b=>b.disabled=true);
+  const id=bag[Math.floor(Math.random()*bag.length)],i=PRIZES.findIndex(p=>p.id===id),seg=360/PRIZES.length;
+  const target=i*seg+seg/2+(Math.random()-.5)*seg*.7;
+  rot+=360*6+((360-target-rot%360)+360)%360;
+  $("wb").classList.remove("off");
+  const w=$("wheel");w.style.transform=`rotate(${rot}deg)`;
+  await new Promise(r=>{let ok=false;const f=()=>{if(!ok){ok=true;r()}};w.addEventListener("transitionend",f,{once:true});setTimeout(f,5600)});
+  await writeDraw(sel,{...dr,prize:id,at:new Date().toISOString()});
+  busy=false;renderAll();
+}
+
+function renderSettings(){
+  $("settings").hidden=!canEdit;if(!canEdit)return;
+  if(document.activeElement!==$("clients"))$("clients").value=st.clients.join("\n");
+  $("norep").checked=st.noRepeat;
+  const w=winners().size;
+  $("cliInfo").textContent=`${st.clients.length} cliente${st.clients.length>1?"s":""} dans la liste, ${w} déjà gagnante${w>1?"s":""}.`;
+  $("stock").innerHTML=PRIZES.map(p=>`<label for="s-${p.id}"><span class="sw" style="background:${p.fill}"></span>${esc(p.full)}</label><input id="s-${p.id}" type="number" min="0" max="99" inputmode="numeric" value="${st.stock[p.id]??0}"><span class="left">${left(p.id)} restant${left(p.id)>1?"s":""}</span>`).join("");
+  const tot=PRIZES.reduce((s,p)=>s+(+st.stock[p.id]||0),0);
+  $("status").textContent=`${tot} cadeaux au total pour 24 jours.`;
+}
+
+$("save").onclick=async()=>{
+  const names=[...new Set($("clients").value.split("\n").map(s=>s.trim()).filter(Boolean))];
+  const stock={};PRIZES.forEach(p=>stock[p.id]=Math.max(0,Math.min(99,parseInt($("s-"+p.id).value)||0)));
+  st.clients=names;st.stock=stock;st.noRepeat=$("norep").checked;
+  if(db){try{await db.doc("private/clients").set({names});await db.doc("settings/main").set({stock,noRepeat:st.noRepeat});$("status").textContent="Enregistré."}catch(e){$("status").textContent="Enregistrement impossible, réessayez."}}
+  else{saveLocal();$("status").textContent="Enregistré sur cet appareil."}
+  renderAll();
+};
+
+function renderAll(){if(!busy){renderDoors();wheelSVG();renderStage()}renderSettings()}
+
+loadLocal();renderAll();
+
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+  if(!d)return;db=d;
+  if(u){const w=await u.can("data.write");canEdit=w!==false}
+  st={clients:[],stock:{...DEF_STOCK},noRepeat:true,draws:{}};renderAll();
+  const tm=setTimeout(()=>{$("msg").textContent="Données pas encore disponibles, vérifiez la connexion."},10000);
+  db.collection("draws").onSnapshot(s=>{clearTimeout(tm);const o={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.client==="string")o[x.id]=v});st.draws=o;renderAll()},()=>{});
+  db.doc("settings/main").onSnapshot(s=>{const v=s.data();if(v){st.stock={...DEF_STOCK,...(v.stock||{})};st.noRepeat=v.noRepeat!==false}renderAll()},()=>{});
+  if(canEdit)db.doc("private/clients").onSnapshot(s=>{const v=s.data();st.clients=Array.isArray(v?.names)?v.names.filter(n=>typeof n==="string"):[];renderAll()},()=>{});
+})();
+}
+</script>
